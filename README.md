@@ -6,5 +6,5 @@
 
 Вот его требования: | Here his requirements:
 ```bash
-pip install pycurl selectolax lxml tinycss2 cssselect pyside6 cython setuptools
+pip install pycurl selectolax lxml tinycss2 cssselect pyside6 cython==3.2.9 setuptools
 ```
