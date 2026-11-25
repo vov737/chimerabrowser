@@ -92,7 +92,7 @@ readonly на уровне типа, но .glyphs — обычный list: вы�
 пар dict) при открытии пересоздаётся, а blob неожиданного типа трактуется как промах.
 """
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from __future__ import annotations
 
