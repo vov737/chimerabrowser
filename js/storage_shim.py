@@ -15,6 +15,7 @@ TypedArray, Error, BigInt, undefined, NaN/±Infinity кодируются в п�
 Транзакции авто-коммитятся, когда не осталось запросов (микрозадача после колбэка).
 Не реализовано: блокировка upgrade открытыми соединениями (`blocked`), durability hints.
 """
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 STORAGE_SHIM_JS = r"""
 (function (global) {
