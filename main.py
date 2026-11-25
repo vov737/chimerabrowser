@@ -1,55 +1,4 @@
-"""main.py — единственная точка входа Chimera (см. ARCHITECTURE.md:
-"main.py — точка входа: создаёт QApplication, MainWindow из gui/").
-
-WINDOWS DLL DIRECTORY FIX (см. историю сессии — найдено и продиагностировано
-пользователем через `dumpbin /DEPENDENTS` на реальной Windows-машине):
-
-paint/text.pyd (и любой другой .pyd, слинкованный на FreeType/HarfBuzz —
-paint/painter.pyd транзитивно тоже, т.к. импортирует paint.text) зависит
-от freetype.dll/harfbuzz.dll, физически лежащих в
-<vcpkg_root>/installed/x64-windows/bin/ (см. setup.py:_vcpkg_flags про
-include/lib пути — bin/ с DLL это третья часть той же vcpkg-раскладки).
-Windows DLL loader ищет зависимости DLL в: (1) папке самого .pyd,
-(2) системных папках (System32 и т.п.), (3) папках из PATH — НЕ в
-произвольной папке vcpkg, даже если она использовалась на этапе сборки
-(include_dirs/library_dirs в setup.py влияют ТОЛЬКО на компиляцию/линковку,
-не на рантайм-поиск DLL). Без этого фикса `import paint.text` на Windows
-падает с "ImportError: DLL load failed while importing text: Не найден
-указанный модуль." — сама сборка (dumpbin /DEPENDENTS) при этом абсолютно
-корректна, ошибка чисто рантаймовая.
-
-os.add_dll_directory (Python 3.8+, Windows-only API) — единственный
-надёжный способ добавить произвольную папку в DLL search path на
-современных версиях Windows (модификация PATH переменной окружения того
-же эффекта не даёт начиная с изменений безопасности Windows 10 — DLL
-search order изменился, см. https://docs.python.org/3/library/os.html#os.add_dll_directory).
-ДОЛЖЕН быть вызван ДО первого импорта любого модуля, зависящего от этих
-DLL (js.dom, layout.box/cascade/flex, paint.text, paint.painter — все
-транзитивно через QuickJS-NG/FreeType/HarfBuzz) — поэтому это самая
-первая исполняемая логика в этом файле, раньше даже импорта gui/.
-
-ОСТАЛЬНАЯ ЧАСТЬ ФАЙЛА — «обвязка» процесса вокруг gui.main_window.run_app:
-
-  * командная строка: `python main.py [URL ...] [--data-dir DIR] [--debug]
-    [--no-images] [--version]`; незнакомые однодефисные опции (-platform offscreen,
-    -style Fusion …) передаются в Qt как есть. --help/--version/ошибки
-    аргументов обрабатываются ДО импорта Qt и Cython-модулей — мгновенно;
-  * каталог данных: по умолчанию пользовательский (%LOCALAPPDATA%\\Chimera /
-    ~/Library/Application Support/Chimera / $XDG_DATA_HOME/chimera), а не
-    «текущая папка» — раньше запуск из другого каталога молча создавал новые
-    пустые базы истории/закладок. При ПЕРВОМ запуске с дефолтным каталогом
-    базы, найденные в текущей папке или рядом с main.py, КОПИРУЮТСЯ туда через
-    sqlite3 backup API (все три базы в WAL-режиме — простое копирование файла
-    потеряло бы данные из -wal); оригиналы не трогаются;
-  * журнал (chimera.log, ротация), faulthandler (crash.log — Python-стек при
-    segfault в QuickJS/Cython/FreeType), sys.excepthook и sys.unraisablehook:
-    необработанные и «непробрасываемые» исключения (Qt-слоты, потоки, __del__,
-    колбэки из C) попадают в журнал, а не пропадают при запуске через pythonw;
-  * внятная ошибка вместо голого ImportError, если не собраны .pyd, не найдены
-    DLL (VCPKG_ROOT) или не установлен пакет.
-"""
-
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+ # Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 import argparse
 import faulthandler
@@ -63,34 +12,15 @@ from pathlib import Path
 
 APP_NAME = "Chimera"
 APP_VERSION = "0.0.1"
-
-# Имена файлов баз совпадают с прежними дефолтами run_app (текущая папка) —
-# по ним же ищутся старые базы для одноразового переноса.
 HISTORY_DB = "chimera_history.sqlite3"
 BOOKMARKS_DB = "chimera_bookmarks.sqlite3"
 GLYPH_CACHE_DB = "chimera_glyph_cache.sqlite3"
 LOCAL_STORAGE_DB = "chimera_localstorage.sqlite3"
 INDEXEDDB_DB = "chimera_indexeddb.sqlite3"
-
 log = logging.getLogger("chimera")
 
 
 def _fix_windows_dll_search_path() -> None:
-    """Регистрирует <VCPKG_ROOT>/installed/x64-windows/bin в DLL search
-    path на Windows — см. модульный докstring выше про полную причину.
-    No-op на Linux/macOS (там freetype/harfbuzz находятся системным
-    линкером через стандартный soname-механизм ld.so, эта проблема
-    Windows-специфична — DLL search order отличается от Linux rpath/
-    ld.so.conf принципиально, см. setup.py:_pkgconfig_flags для POSIX-пути).
-
-    VCPKG_ROOT — та же переменная окружения и тот же дефолт (C:\\vcpkg),
-    что использует setup.py:_vcpkg_flags на этапе СБОРКИ — если vcpkg
-    стоит в нестандартном месте, установи VCPKG_ROOT ОДИНАКОВО что перед
-    `python setup.py build_ext`, что перед запуском main.py, иначе
-    сборка найдёт заголовки/либы в одном месте, а рантайм будет искать
-    DLL в другом (дефолтном) — рассинхрон, который проще всего избежать,
-    выставив VCPKG_ROOT один раз в системных переменных окружения, а не
-    только в одной PowerShell-сессии."""
     if sys.platform != "win32":
         return
 
@@ -98,29 +28,12 @@ def _fix_windows_dll_search_path() -> None:
     dll_dir = os.path.join(vcpkg_root, "installed", "x64-windows", "bin")
 
     if not os.path.isdir(dll_dir):
-        # Не бросаем исключение здесь — если пользователь ещё не
-        # доустановил FreeType/HarfBuzz через vcpkg, пусть падение
-        # произойдёт естественным образом на реальном `import paint.text`
-        # ниже с понятным ImportError, а не с непонятным "путь не найден"
-        # из этой функции, которая технически не обязана гарантировать
-        # существование каталога (напр. чистая сборка без paint/ вообще
-        # теоретически могла бы работать без vcpkg, если бы её кто-то
-        # делал — эта функция не должна решать за вызывающий код, что
-        # является ошибкой, а что нет).
         return
-
     os.add_dll_directory(dll_dir)
-
 
 _fix_windows_dll_search_path()
 
 
-# ---------------------------------------------------------------------- #
-# Командная строка
-# ---------------------------------------------------------------------- #
-
-# Опции Qt вида «-имя значение» (однодефисные «длинные»). Без этого списка
-# значение (напр. offscreen) было бы принято за URL.
 _QT_VALUE_OPTIONS = frozenset({
     "-platform", "-platformpluginpath", "-style", "-stylesheet", "-display",
     "-geometry", "-name", "-title", "-session", "-qmljsdebugger",
@@ -128,9 +41,6 @@ _QT_VALUE_OPTIONS = frozenset({
 
 
 def split_qt_args(argv: list[str]) -> tuple[list[str], list[str]]:
-    """Делит argv на (наши аргументы, аргументы для Qt). К Qt относятся
-    однодефисные «длинные» опции (-platform, -style …) вместе со значением;
-    всё после `--` — наши (URL, начинающиеся с дефиса)."""
     qt_args: list[str] = []
     ours: list[str] = []
     tokens = iter(argv)
@@ -157,31 +67,23 @@ def build_arg_parser() -> argparse.ArgumentParser:
         epilog="Однодефисные опции Qt (например -platform offscreen) передаются в Qt без изменений.",
     )
     parser.add_argument("urls", nargs="*", metavar="URL",
-                        help="адреса для открытия при старте (по вкладке на каждый; "
-                             "схема достраивается: example.com -> https://example.com)")
+                        help="address for opening from start with autocorreting: example.com -> https://example.com")
     parser.add_argument("--data-dir", metavar="DIR",
-                        help="каталог баз и журналов (по умолчанию — пользовательский каталог данных)")
-    parser.add_argument("--debug", action="store_true", help="подробный журнал (DEBUG)")
+                        help="catalog for databases and logs")
+    parser.add_argument("--debug", action="store_true", help="DEBUG mode with a lot of additional logs for debugging and finding some errors")
     parser.add_argument("--no-images", action="store_true",
-                        help="не загружать картинки страниц (<img>): пока они только загружаются и "
-                             "декодируются, но не рисуются — экономит трафик и память")
+                        help="don't parsing pictures (<img>): only download, NOT parsing or painting")
     parser.add_argument("--version", action="version", version=f"{APP_NAME} {APP_VERSION}")
     return parser
 
 
 def parse_args(argv: list[str] | None = None) -> tuple[argparse.Namespace, list[str]]:
-    """-> (наши аргументы, аргументы для Qt). Завершает процесс на --help/
-    --version/неверных аргументах (стандартное поведение argparse)."""
     ours, qt_args = split_qt_args(sys.argv[1:] if argv is None else list(argv))
     return build_arg_parser().parse_args(ours), qt_args
 
 
-# ---------------------------------------------------------------------- #
-# Каталог данных и перенос старых баз
-# ---------------------------------------------------------------------- #
 
 def default_data_dir(platform: str | None = None, environ=None, home: Path | str | None = None) -> Path:
-    """Пользовательский каталог данных ОС (параметры — для тестов)."""
     platform = platform or sys.platform
     env = os.environ if environ is None else environ
     home_dir = Path(home) if home else Path.home()
@@ -199,8 +101,6 @@ def resolve_data_dir(explicit: str | None) -> Path:
 
 
 def _copy_sqlite(source: Path, target: Path) -> bool:
-    """Копия живой sqlite-базы через backup API (учитывает WAL). При сбое
-    частично записанный target удаляется, чтобы не остаться битой базой."""
     src = dst = None
     try:
         src = sqlite3.connect(str(source))
@@ -208,7 +108,7 @@ def _copy_sqlite(source: Path, target: Path) -> bool:
         src.backup(dst)
         return True
     except (sqlite3.Error, OSError) as exc:
-        log.warning("Не удалось перенести базу %s: %s", source, exc)
+        log.warning("Don't moved database %s: %s", source, exc)
         if dst is not None:
             dst.close()
             dst = None
@@ -226,9 +126,6 @@ def _copy_sqlite(source: Path, target: Path) -> bool:
 
 
 def migrate_legacy_databases(data_dir: Path, search_dirs: list[Path]) -> list[str]:
-    """Одноразово КОПИРУЕТ старые базы (из текущей папки и папки main.py) в
-    data_dir — только те, которых там ещё нет. Оригиналы не удаляются.
-    Возвращает описания выполненных переносов."""
     migrated: list[str] = []
     for name in (HISTORY_DB, BOOKMARKS_DB, GLYPH_CACHE_DB):
         target = data_dir / name
@@ -243,17 +140,11 @@ def migrate_legacy_databases(data_dir: Path, search_dirs: list[Path]) -> list[st
     return migrated
 
 
-# ---------------------------------------------------------------------- #
-# Журнал и обработка падений
-# ---------------------------------------------------------------------- #
-
-_fault_file = None       # faulthandler пишет в файловый дескриптор при крэше —
-_qt_message_handler = None  # держим ссылки живыми на всё время процесса
+_fault_file = None
+_qt_message_handler = None  
 
 
 def setup_logging(data_dir: Path, debug: bool = False) -> Path:
-    """Журнал в data_dir/chimera.log (ротация 1 МБ x 3) + stderr (если он есть:
-    под pythonw.exe sys.stderr is None). Возвращает путь к файлу журнала."""
     log_path = data_dir / "chimera.log"
     handlers: list[logging.Handler] = [
         logging.handlers.RotatingFileHandler(log_path, maxBytes=1_000_000, backupCount=3, encoding="utf-8")
@@ -262,7 +153,7 @@ def setup_logging(data_dir: Path, debug: bool = False) -> Path:
         handlers.append(logging.StreamHandler(sys.stderr))
     formatter = logging.Formatter("%(asctime)s %(levelname)-8s %(name)s: %(message)s")
     root = logging.getLogger()
-    for handler in list(root.handlers):  # повторный вызов (тесты) не дублирует вывод
+    for handler in list(root.handlers):
         root.removeHandler(handler)
     for handler in handlers:
         handler.setFormatter(formatter)
@@ -273,29 +164,25 @@ def setup_logging(data_dir: Path, debug: bool = False) -> Path:
 
 
 def install_crash_handlers(data_dir: Path) -> None:
-    """faulthandler -> crash.log (Python-стек при segfault в нативном коде) и
-    sys/threading.excepthook -> журнал."""
     global _fault_file
     try:
         _fault_file = open(data_dir / "crash.log", "a", encoding="utf-8")
         faulthandler.enable(file=_fault_file, all_threads=True)
     except OSError as exc:
-        log.warning("faulthandler не включён: %s", exc)
+        log.warning("faulthandler don't enabled: %s", exc)
 
     def hook(exc_type, exc, tb) -> None:
         if issubclass(exc_type, KeyboardInterrupt):
             sys.__excepthook__(exc_type, exc, tb)
             return
-        log.critical("Необработанное исключение", exc_info=(exc_type, exc, tb))
+        log.critical("Exception isn't processed:", exc_info=(exc_type, exc, tb))
 
     sys.excepthook = hook
     threading.excepthook = lambda args: hook(args.exc_type, args.exc_value, args.exc_traceback)
 
     def unraisable_hook(unraisable) -> None:
-        # Исключения, которые Python/Cython не может пробросить (__del__, noexcept-функции,
-        # колбэки из C), по умолчанию уходят ТОЛЬКО в stderr; под pythonw его нет.
         log.error(
-            "Проигнорированное исключение в %r%s",
+            "Ignored exception at %r%s",
             unraisable.object,
             f": {unraisable.err_msg}" if unraisable.err_msg else "",
             exc_info=(unraisable.exc_type, unraisable.exc_value, unraisable.exc_traceback),
@@ -305,12 +192,11 @@ def install_crash_handlers(data_dir: Path) -> None:
 
 
 def install_qt_message_handler() -> None:
-    """Предупреждения/ошибки Qt (qWarning и т.п.) -> журнал, а не терминал."""
     global _qt_message_handler
     try:
         from PySide6.QtCore import QtMsgType, qInstallMessageHandler
     except ImportError:
-        return  # причину покажет ошибка импорта gui ниже
+        return
     qt_log = logging.getLogger("qt")
     levels = {
         QtMsgType.QtDebugMsg: logging.DEBUG,
@@ -327,15 +213,10 @@ def install_qt_message_handler() -> None:
     qInstallMessageHandler(handler)
 
 
-# ---------------------------------------------------------------------- #
-# Запуск
-# ---------------------------------------------------------------------- #
-
 _LOCAL_PACKAGES = ("js", "layout", "paint", "parser", "network", "history", "storage", "gui")
 
 
 def import_error_hint(exc: ImportError) -> str:
-    """Что делать при ImportError — по имени модуля и тексту ошибки."""
     name = (getattr(exc, "name", None) or "").split(".")[0]
     if "DLL load failed" in str(exc):
         vcpkg = os.environ.get("VCPKG_ROOT", r"C:\vcpkg")
@@ -343,34 +224,34 @@ def import_error_hint(exc: ImportError) -> str:
                 f"установлены через vcpkg и что VCPKG_ROOT ({vcpkg}) совпадает с тем, что был "
                 f"при сборке: DLL ищутся в <VCPKG_ROOT>\\installed\\x64-windows\\bin.")
     if name in ("js", "layout", "paint"):
-        return "Cython-расширения не собраны или собраны для другой версии Python: python setup.py build_ext --inplace"
+        return "Cython extensions doesn't compiled or complied for other (maybe older or newer) version Python: python setup.py build_ext --inplace"
     if name and name not in _LOCAL_PACKAGES:
-        return f"Не установлен Python-пакет: pip install {name}"
-    return "Проверьте, что main.py запускается из корня проекта и все подпапки на месте."
+        return f"Don't installed Python package: pip install {name}"
+    return "Make sure, your main.py executed from project directory and all subdirectories are in their places."
 
 
 def _report_import_error(exc: ImportError, log_path: Path) -> int:
-    log.error("Импорт не удался: %s", exc, exc_info=True)
-    print(f"{APP_NAME}: не удалось запустить — {exc}\n  Подсказка: {import_error_hint(exc)}\n"
-          f"  Подробности: {log_path}", file=sys.stderr)
+    log.error("Import failed: %s", exc, exc_info=True)
+    print(f"{APP_NAME}: don't executed — {exc}\n  Hint: {import_error_hint(exc)}\n"
+          f"  More info: {log_path}", file=sys.stderr)
     return 2
 
 
 def main(argv: list[str] | None = None) -> int:
-    for stream in (sys.stdout, sys.stderr):  # кириллица в консолях cp866/cp1251 не должна ронять print
+    for stream in (sys.stdout, sys.stderr): 
         if stream is not None and hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")
 
-    args, qt_args = parse_args(argv)  # --help/--version/ошибки — до тяжёлых импортов
+    args, qt_args = parse_args(argv) 
     data_dir = resolve_data_dir(args.data_dir)
     log_path = setup_logging(data_dir, args.debug)
     install_crash_handlers(data_dir)
-    log.info("%s %s, Python %s, %s; данные: %s; журнал: %s",
+    log.info("%s %s, Python %s, %s; databases: %s; logs: %s",
              APP_NAME, APP_VERSION, sys.version.split()[0], sys.platform, data_dir, log_path)
 
-    if args.data_dir is None:  # явный --data-dir = «ровно здесь», без переноса
+    if args.data_dir is None: 
         for line in migrate_legacy_databases(data_dir, [Path.cwd(), Path(__file__).resolve().parent]):
-            log.info("Перенесена копия старой базы: %s", line)
+            log.info("Moved a copy of old database: %s", line)
 
     install_qt_message_handler()
     try:
@@ -391,8 +272,8 @@ def main(argv: list[str] | None = None) -> int:
             qt_args=qt_args,
             load_images=not args.no_images,
         )
-    except Exception:  # noqa: BLE001 — последний рубеж: в журнал, не молча
-        log.critical("Приложение завершилось с ошибкой", exc_info=True)
+    except Exception:  
+        log.critical("App failed with error: ", exc_info=True)
         return 1
     return code if isinstance(code, int) else 0
 
