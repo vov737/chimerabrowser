@@ -8,6 +8,7 @@
 #   3. compute_style — главная точка входа: собирает подходящие правила,
 #      сортирует по cascade order, применяет declarations поверх
 #      box.make_default_computed_style(), резолвит inheritance.
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 import re
 from operator import itemgetter
