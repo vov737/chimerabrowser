@@ -25,7 +25,7 @@ js/ (document.cookie биндинги) и для gui/ (например, кно�
 cookies сайта").
 """
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from __future__ import annotations
 
