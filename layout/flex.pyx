@@ -1,7 +1,7 @@
 # layout/flex.pyx — реализация Flexbox layout algorithm поверх layout/box.pxd
-# C-структур. См. layout/flex.pxd для контракта и объёма этой сессии
+# C-структур. См. layout/flex.pxd для контракта и объёма этой версии
 # (single-line, grow/shrink/basis resolution, БЕЗ wrap/justify-content/
-# align-items/align-self/gap — донастройка alignment в следующей сессии).
+# align-items/align-self/gap).
 #
 # Реализует CSS Flexible Box Layout Module Level 1, §9 "Flex Layout
 # Algorithm", шаги, релевантные объёму этой сессии:
@@ -14,6 +14,7 @@
 #
 # https://www.w3.org/TR/css-flexbox-1/#layout-algorithm — нумерация шагов
 # в комментариях ниже соответствует этому документу.
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 from libc.math cimport isnan
 cimport layout.box as box
