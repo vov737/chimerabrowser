@@ -24,6 +24,7 @@ __id, __setInner, __qs/__qsa/__matches); всё остальное — здес�
              localStorage/sessionStorage, getComputedStyle, matchMedia-совместимые заглушки наблюдателей.
 Чего НЕТ (отдельные подсистемы, не DOM Level 0/1): XMLHttpRequest/fetch, Canvas, WebSocket.
 """
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 SHIM_JS = r"""
 (function (global) {
