@@ -17,7 +17,7 @@
 # памяти в интерпретаторе, лишний free — use-after-free/double-free, оба
 # случая класс багов, который проще предотвратить одной точкой ответственности).
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from libc.stdint cimport int32_t
 cimport js.engine as qjs
