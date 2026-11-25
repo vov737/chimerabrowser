@@ -19,7 +19,7 @@ fetch (через HttpClient) + decode (в пуле потоков).
 кода на каждый.
 """
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from __future__ import annotations
 
