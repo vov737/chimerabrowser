@@ -22,7 +22,7 @@
 # ABI этой структуры стабилен на 64-бит платформах (часть публичного
 # контракта самого QuickJS-NG), так что это не хрупкое решение.
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from libc.stdint cimport int32_t, int64_t, uint32_t
 from libc.stddef cimport size_t
