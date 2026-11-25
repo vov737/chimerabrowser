@@ -14,6 +14,7 @@
 # — обычная cdef public ссылка, безопасная благодаря refcounting), а
 # DOMNode.layout_box_ptr используется только с C-стороны для быстрой
 # проверки "есть ли уже box у этого узла" без обхода Python-объекта.
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 from libc.stdint cimport int32_t
 cimport js.dom as dom
