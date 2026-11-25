@@ -13,7 +13,7 @@
 # DOMNode из Python-кода, GC разберётся), но поля объявлены через cdef для
 # прямого C-доступа без атрибутного поиска там, где это доступно.
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from libc.stdint cimport int32_t
 cimport js.engine as qjs
