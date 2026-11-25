@@ -4,7 +4,8 @@
 # (edge sums, box model арифметика margin/border/padding). Сам layout
 # algorithm (block/inline flow, resolving % и auto) — следующий шаг,
 # намеренно отделённый: сначала стабильная структура данных, потом логика
-# над ней (см. обсуждение в истории сессии).
+# над ней.
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 from libc.math cimport isnan
 cimport js.dom as dom
