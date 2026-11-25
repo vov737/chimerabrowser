@@ -16,7 +16,7 @@
 # JS-object -> opaque -> DOMNode -> _js_wrapper -> JS-object разрывается
 # вручную в finalizer, см. _dom_node_finalizer).
 
-# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5 (you)
+# Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
 
 from libc.stdint cimport int32_t, uintptr_t
 from cpython.object cimport PyObject
