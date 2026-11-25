@@ -18,6 +18,7 @@
 # укладываются вплотную друг к другу от начала main axis (эквивалентно
 # фиксированному justify-content: flex-start, align-items: stretch по
 # cross axis) — это НЕ баг, а сознательно ограниченный первый проход.
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 from libc.stdint cimport int32_t
 cimport layout.box as box
