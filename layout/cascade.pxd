@@ -15,6 +15,7 @@
 # дерева требует знать: комбинаторы (потомок/прямой ребёнок/сосед),
 # простые селекторы (tag/class/id/attribute/pseudo-class) в каждом звене
 # цепочки, чтобы проверять их по одному, поднимаясь/оглядываясь по дереву.
+# Vibecoded with Claude Sonnet 5.5 on High effort
 
 from libc.stdint cimport int32_t
 cimport js.dom as dom
