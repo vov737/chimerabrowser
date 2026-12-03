@@ -6,9 +6,9 @@
 
 Вот его требования для Windows: | Here his requirements for Windows:
 ```bash
-pip install pycurl selectolax lxml tinycss2 cssselect pyside6 cython==3.2.9 setuptools
+pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython==3.2.9 setuptools
 ```
 и вот для Linux: | and here for Linux distros:
 ```bash
-pip install pycurl selectolax lxml tinycss2 cssselect pyside6 cython setuptools
+pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setuptools
 ```
