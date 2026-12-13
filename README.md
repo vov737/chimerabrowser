@@ -1,4 +1,4 @@
-# chimerabrowser
+# Project "Chimera"
 
 Мой собственный браузер построен на Python 3.14.10 на Windows 10 x64 (с использованием Gemini 4 Hydrogen на моей собственной архитектуре с Cython для ускорения работы критических важных его частей. / My own browser built on Python 3.14.10 on Windows 10 x64 (with using Gemini 4 Hydrogen on my own architecture with Cython for acceleration critical parts in my browser.
 
