@@ -1,10 +1,10 @@
 # Project "Chimera"
 
-Мой собственный браузер построен на Python 3.14.10 на Windows 10 x64 (с использованием Gemini 4 Hydrogen на моей собственной архитектуре с Cython для ускорения работы критических важных его частей. / My own browser built on Python 3.14.10 on Windows 10 x64 (with using Gemini 4 Hydrogen on my own architecture with Cython for acceleration critical parts in my browser.
+Мой собственный браузер построен на Python 3.14.10 на Windows 10 x64 (с использованием Gemini 4 Hydrogen на моей собственной архитектуре с Cython для ускорения работы критических важных его частей.) / My own browser built on Python 3.14.10 on Windows 10 x64 (with using Gemini 4 Hydrogen on my own architecture with Cython for acceleration critical parts in my browser.)
 
 Но есть одна загвоздка: QuickJS-NG будет подмодулем моего браузера для обертки QuickJS-NG на Cython [смотри QUICKJS_SUBMODULE.md]. / But there's a catch: QuickJS-NG will be a submodule of my browser for the QuickJS-NG Cython wrapper [credit: QUICKJS_SUBMODULE.md {in Russian}].
 
-⚠️ Все файлы внутри исходников репозитория устарели, там много старого кода от 5-месячной работы с Claude Sonnet 4.6-5-5.5 ещё осталось, производительность будет хуже, чем в архивах браузера из Releases. / All files inside source code in this repository are outdated, there are a lot of legacy code from 5-month work with Claude Sonnet 4.6-5-5.5 is remained, performance have been worse, than in the archives of my browser from Releases.
+⚠️ Все файлы внутри исходников репозитория устарели, там много старого кода от 5-месячной работы с Claude Sonnet 4.6-5-5.5 ещё осталось, производительность будет хуже, чем в архивах браузера из Releases. / All files inside source code in this repository are outdated, there are a lot of legacy code from 5-month work with Claude Sonnet 4.6-5-5.5 is remained, performance maybe worsen, than in the archives of my browser from Releases.
 
 Вот его требования для Windows: | Here his requirements for Windows:
 ```bash
