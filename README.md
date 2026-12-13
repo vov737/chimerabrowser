@@ -15,4 +15,4 @@ pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython==3.2
 pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setuptools && python setup.py build_ext --inplace
 ```
 
-> Лицензии две: LGPLv3 (на случай, если будут проблемы из-за использования pyside6, который базируется на Qt) и zlib для всего моего кода. | There are two licenses: LGPLv3 (in case there are problems due to the use of pyside6, which is based on Qt) and zlib for all my code.
+> Лицензии две: (LGPLv3)[LICENSE] (на случай, если будут проблемы из-за использования pyside6, который базируется на Qt) и (zlib)[LICENSE-ZLIB] для всего моего кода. | There are two licenses: LGPLv3 (in case there are problems due to the use of pyside6, which is based on Qt) and zlib for all my code.
