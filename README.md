@@ -12,4 +12,5 @@ pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython==3.2
 ```
 и вот для Linux: | and here for Linux distros:
 ```bash
-pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setuptools && python setup.py build_ext --inplace```
+pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setuptools && python setup.py build_ext --inplace
+```
