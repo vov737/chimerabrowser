@@ -4,6 +4,8 @@
 
 Но есть одна загвоздка: QuickJS-NG будет подмодулем моего браузера для обертки QuickJS-NG на Cython [смотри QUICKJS_SUBMODULE.md]. / But there's a catch: QuickJS-NG will be a submodule of my browser for the QuickJS-NG Cython wrapper [credit: QUICKJS_SUBMODULE.md {in Russian}].
 
+⚠️ Все файлы внутри исходников репозитория устарели, там много старого кода от 5-месячной работы с Claude Sonnet 4.6-5-5.5 ещё осталось, производительность будет хуже, чем в архивах браузера из Releases. / All files inside source code in this repository are outdated, there are a lot of legacy code from 5-month work with Claude Sonnet 4.6-5-5.5 is remained, performance have been worse, than in the archives of my browser from Releases.
+
 Вот его требования для Windows: | Here his requirements for Windows:
 ```bash
 pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython==3.2.9 setuptools
