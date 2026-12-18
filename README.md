@@ -21,5 +21,6 @@ pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setu
 TODO:
  [] Доделать Cython-часть обёртки над QuickJS-NG и избавиться позже от `js/webapi.py`
   > Finish the Cython portion of the wrapper for QuickJS-NG, and later remove `js/webapi.py`
+
  [x] Продолжать работу над браузером
   > Continuing to work on my browser
