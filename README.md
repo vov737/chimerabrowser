@@ -21,6 +21,9 @@ pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setu
 TODO:
 - [ ] Доделать Cython-часть обёртки над QuickJS-NG и избавиться позже от `js/webapi.py`
   > Finish the Cython portion of the wrapper for QuickJS-NG, and later remove `js/webapi.py`
+  
+- [ ] Достроить систему расширений на Manifest V2 (MV2) и усиливать её безопасность
+    > Finish building Manifest V2 extension system and strengthen their safety
 
 - [x] Продолжать работу над браузером :)
   > Continuing to work on my browser :)
