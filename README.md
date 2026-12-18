@@ -16,3 +16,10 @@ pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setu
 ```
 
 > Лицензии две: [LGPLv3](LICENSE) (на случай, если будут проблемы из-за использования pyside6, который базируется на Qt) и [zlib](LICENSE-ZLIB) для всего моего кода. QuickJS-NG лицензирован под лицензией MIT. | There are two licenses: [LGPLv3](LICENSE) (in case there are problems due to the use of pyside6, which is based on Qt) and [zlib](LICENSE-ZLIB) for all my code. QuickJS-NG are licensed under MIT license.
+>> Иногда я могу задержаться с выпуском релизов моего браузера, у меня иногда есть на это время, а иногда его нет от слова совсем. Я очень хочу сделать свой крутой браузер и у меня есть мечта про конкуренцию с Firefox/Fafari/Chrome, меня это очень мотивирует идти дальше. | Sometimes I might fall behind on releasing updates for my browser; there are times when I have the time for it, and other times when I have absolutely none at all. I’m really keen on building a fantastic browser, and I dream of competing with the likes of Firefox, Safari, and Chrome — that’s what keeps me motivated to keep going.
+
+TODO:
+ [] Доделать Cython-часть обёртки над QuickJS-NG и избавиться позже от `js/webapi.py`
+  > Finish the Cython portion of the wrapper for QuickJS-NG, and later remove `js/webapi.py`
+ [x] Продолжать работу над браузером
+  > Continuing to work on my browser
