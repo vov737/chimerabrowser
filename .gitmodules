@@ -1,3 +1,0 @@
-[submodule "js/vendor/quickjs-ng"]
-	path = js/vendor/quickjs-ng
-	url = https://github.com/quickjs-ng/quickjs.git
