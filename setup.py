@@ -1,4 +1,5 @@
 # Vibecoded with Claude Sonnet 5 on High effort, now with Sonnet 5.5
+# ONLY for legacy and sunsetting old code in my browser.
 
 from pathlib import Path
 import sys
