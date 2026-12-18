@@ -25,5 +25,9 @@ TODO:
 - [ ] Достроить систему расширений на Manifest V2 (MV2) и усиливать её безопасность
     > Finish building Manifest V2 extension system and strengthen their safety
 
+- [ ] Сделать крупные изменения в GUI и DevTools
+      > Made significant changes in GUI and DevTools
+     >> Там лишь отображение псевдо-DOM, потребления памяти у QuickJS-NG, запросов по сети и их кукисов, информация внутри IndexedDB/localStorage-sessionStorage и в целом HTML-код сайта | It displays a representation of the pseudo-DOM, QuickJS-NG memory usage, network requests and their associated cookies, data stored within IndexedDB/localStorage/sessionStorage, and the site's HTML code in general.
+
 - [x] Продолжать работу над браузером :)
   > Continuing to work on my browser :)
