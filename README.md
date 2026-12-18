@@ -4,7 +4,7 @@
 
 Но есть одна загвоздка: QuickJS-NG будет подмодулем моего браузера для обертки QuickJS-NG на Cython [смотри QUICKJS_SUBMODULE.md]. / But there's a catch: QuickJS-NG will be a submodule of my browser for the QuickJS-NG Cython wrapper [credit: QUICKJS_SUBMODULE.md {in Russian}].
 
-⚠️ Все файлы внутри исходников репозитория устарели, там много старого кода от 5-месячной работы с Claude Sonnet 4.6-5-5.5 ещё осталось, производительность будет хуже, чем в архивах браузера из Releases. / All files inside source code in this repository are outdated, there are a lot of legacy code from 5-month work with Claude Sonnet 4.6-5-5.5 is remained, performance maybe worsen, than in the archives of my browser from Releases.
+⚠️ Все файлы внутри исходников репозитория устарели, там много старого кода от 5-месячной работы с Claude Sonnet 4.6-5-5.5 ещё оставалось, поэтому я и решился вычистить весь старый код, кроме документации. / All the files in the repository's source code had become outdated; they contained a lot of legacy code—leftovers from five months of work using Claude Sonnet 4.6, 5, and 5.5—so I decided to clear out all that old code, while keeping the documentation intact.
 
 Вот его требования для Windows: | Here his requirements for Windows:
 ```bash
