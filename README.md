@@ -19,9 +19,8 @@ pip install pycurl selectolax lxml tinycss2 cssselect pyside6 pillow cython setu
 >> Иногда я могу задержаться с выпуском релизов моего браузера, у меня иногда есть на это время, а иногда его нет от слова совсем. Я очень хочу сделать свой крутой браузер и у меня есть мечта про конкуренцию с Firefox/Fafari/Chrome, меня это очень мотивирует идти дальше. | Sometimes I might fall behind on releasing updates for my browser; there are times when I have the time for it, and other times when I have absolutely none at all. I’m really keen on building a fantastic browser, and I dream of competing with the likes of Firefox, Safari, and Chrome — that’s what keeps me motivated to keep going.
 
 TODO:
-
- [] Доделать Cython-часть обёртки над QuickJS-NG и избавиться позже от `js/webapi.py`
+- [] Доделать Cython-часть обёртки над QuickJS-NG и избавиться позже от `js/webapi.py`
   > Finish the Cython portion of the wrapper for QuickJS-NG, and later remove `js/webapi.py`
 
- [x] Продолжать работу над браузером
+- [x] Продолжать работу над браузером
   > Continuing to work on my browser
